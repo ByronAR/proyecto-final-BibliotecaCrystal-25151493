@@ -1,0 +1,7 @@
+/config/mysql-backup.cnf
+/backups/*
+!/backups/.htaccess
+!/backups/.gitkeep
+.env
+.DS_Store
+Thumbs.db

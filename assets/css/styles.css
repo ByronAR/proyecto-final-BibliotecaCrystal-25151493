@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.site-header,
+.site-footer {
+  padding: 1rem 1.5rem;
+  color: #fff;
+  background: #1e3a5f;
+}
+
+.site-header a,
+.site-footer a {
+  color: inherit;
+}
+
+.container {
+  width: min(100% - 2rem, 72rem);
+  margin: 2rem auto;
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #fff;
+  background: #1e3a5f;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #294d78;
+}
