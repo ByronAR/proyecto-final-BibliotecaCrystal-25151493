@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/db.php';
+
 function start_session(): void
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -17,14 +20,7 @@ function require_login(): void
 {
     start_session();
 
-    if (!isset($_SESSION['user_id'])) {
-        header('Location: /modules/auth/login.php');
-        exit;
+    if (!estaLogueado()) {
+        redirect('/modules/auth/login.php');
     }
-}
-
-function current_user_role(): ?string
-{
-    start_session();
-    return isset($_SESSION['role']) ? (string) $_SESSION['role'] : null;
 }

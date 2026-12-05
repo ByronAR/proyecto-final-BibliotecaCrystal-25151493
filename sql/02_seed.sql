@@ -1,7 +1,7 @@
-----------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- ARCHIVO: 02_seed.sql
 -- DESCRIPCIÓN: Poblado inicial de catálogos (mín. 10 registros) y datos de prueba
-----------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 
 USE biblioteca_db;
 
@@ -51,14 +51,14 @@ INSERT INTO socios (nombre, apellidos, correo, telefono, activo) VALUES
 ('Sofía Isabel', 'Ramos Aguilar', 'sofia.ramos@correo.com', '4491234567', 1);
 
 -- ============================================================================
--- 4. USUARIOS DEL SISTEMA (Roles para Login C# y Roles MySQL/PHP)
--- Contraseña de prueba para todos: Biblio2026*
+-- 4. USUARIOS DEL SISTEMA
+-- Contraseña de demostración para todos: Biblio2026*
 -- ============================================================================
 INSERT INTO usuarios (usuario, contrasena, rol, activo) VALUES
-('admin_biblio', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'administrador', 1),
-('operador_turno1', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'operador', 1),
-('operador_turno2', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'operador', 1),
-('auditor_interno', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'auditor', 1);
+('admin_biblio', '$2y$10$/nxhgxLq9Xg.AT91JUu/.ufoui1mDVJuHGrX3Wsflaq1pYNO1wXqO', 'administrador', 1),
+('operador_turno1', '$2y$10$/nxhgxLq9Xg.AT91JUu/.ufoui1mDVJuHGrX3Wsflaq1pYNO1wXqO', 'operador', 1),
+('operador_turno2', '$2y$10$/nxhgxLq9Xg.AT91JUu/.ufoui1mDVJuHGrX3Wsflaq1pYNO1wXqO', 'operador', 1),
+('auditor_interno', '$2y$10$/nxhgxLq9Xg.AT91JUu/.ufoui1mDVJuHGrX3Wsflaq1pYNO1wXqO', 'auditor', 1);
 
 -- ============================================================================
 -- 5. LIBROS (10 registros - Incluye libros con stock bajo para reportes)

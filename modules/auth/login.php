@@ -2,36 +2,38 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/db.php';
 require_once __DIR__ . '/../../includes/auth.php';
 
 start_session();
+if (estaLogueado()) {
+    redirect('/modules/books/index.php');
+}
+
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+    $username = trim((string) ($_POST['usuario'] ?? ''));
     $password = $_POST['password'] ?? '';
 
-    if ($email && is_string($password)) {
-        $statement = database()->prepare(
-            'SELECT u.id, u.password_hash, r.name AS role
-             FROM users u
-             JOIN roles r ON r.id = u.role_id
-             WHERE u.email = :email AND u.is_active = 1'
+    if ($username !== '' && is_string($password)) {
+        $statement = getPDO('login')->prepare(
+            'SELECT id_usuario, usuario, contrasena, rol
+             FROM usuarios
+             WHERE usuario = :usuario AND activo = 1'
         );
-        $statement->execute(['email' => $email]);
+        $statement->execute(['usuario' => $username]);
         $user = $statement->fetch();
 
-        if ($user && password_verify($password, $user['password_hash'])) {
+        if ($user && password_verify($password, $user['contrasena'])) {
             session_regenerate_id(true);
-            $_SESSION['user_id'] = (int) $user['id'];
-            $_SESSION['role'] = $user['role'];
-            header('Location: /modules/books/index.php');
-            exit;
+            $_SESSION['usuario_id'] = (int) $user['id_usuario'];
+            $_SESSION['usuario'] = $user['usuario'];
+            $_SESSION['rol_nombre'] = $user['rol'];
+            redirect('/modules/books/index.php');
         }
     }
 
-    $error = 'Correo o contraseña incorrectos.';
+    $error = 'Usuario o contraseña incorrectos.';
 }
 
 $pageTitle = 'Iniciar sesión';
@@ -40,12 +42,12 @@ require __DIR__ . '/../../includes/header.php';
 <section class="card">
     <h1>Iniciar sesión</h1>
     <?php if ($error !== null): ?>
-        <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+        <p role="alert"><?= e($error) ?></p>
     <?php endif; ?>
     <form method="post">
         <p>
-            <label for="email">Correo electrónico</label><br>
-            <input id="email" name="email" type="email" autocomplete="username" required>
+            <label for="usuario">Usuario</label><br>
+            <input id="usuario" name="usuario" type="text" autocomplete="username" required>
         </p>
         <p>
             <label for="password">Contraseña</label><br>

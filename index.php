@@ -2,5 +2,7 @@
 
 declare(strict_types=1);
 
-header('Location: /modules/auth/login.php');
-exit;
+require_once __DIR__ . '/includes/auth.php';
+start_session();
+
+redirect(estaLogueado() ? '/modules/books/index.php' : '/modules/auth/login.php');

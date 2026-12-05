@@ -1,7 +1,7 @@
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- ARCHIVO: 01_schema.sql
 -- DESCRIPCIÓN: Creación de la base de datos, tablas, restricciones e índices
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 
 DROP DATABASE IF EXISTS biblioteca_db;
 CREATE DATABASE biblioteca_db
@@ -10,16 +10,16 @@ CREATE DATABASE biblioteca_db
 
 USE biblioteca_db;
 
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 1. CATÁLOGOS INDEPENDIENTES
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE categorias (
     id_categoria INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
     descripcion VARCHAR(255) NULL,
     activo TINYINT(1) NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
-)
+);
 
 CREATE TABLE autores (
     id_autor INT AUTO_INCREMENT PRIMARY KEY,
@@ -28,7 +28,7 @@ CREATE TABLE autores (
     nacionalidad VARCHAR(80) NULL,
     activo TINYINT(1) NOT NULL DEFAULT 1 CHECK (activo IN (0, 1)),
     INDEX idx_autor_nombre (apellidos, nombre)
-)
+);
 
 CREATE TABLE socios (
     id_socio INT AUTO_INCREMENT PRIMARY KEY,
@@ -39,7 +39,7 @@ CREATE TABLE socios (
     fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     activo TINYINT(1) NOT NULL DEFAULT 1 CHECK (activo IN (0, 1)),
     INDEX idx_socio_nombre (apellidos, nombre)
-)
+);
 
 CREATE TABLE usuarios (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
@@ -47,11 +47,11 @@ CREATE TABLE usuarios (
     contrasena VARCHAR(255) NOT NULL,
     rol ENUM('administrador', 'operador', 'auditor') NOT NULL DEFAULT 'operador',
     activo TINYINT(1) NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
-)
+);
 
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 2. CATÁLOGO PRINCIPAL Y RELACIÓN N:M
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE libros (
     id_libro INT AUTO_INCREMENT PRIMARY KEY,
@@ -68,7 +68,7 @@ CREATE TABLE libros (
     FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria) ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_libro_titulo (titulo),
     INDEX idx_libro_categoria (id_categoria)
-)
+);
 
 CREATE TABLE libro_autor (
     id_libro_autor INT AUTO_INCREMENT PRIMARY KEY,
@@ -78,11 +78,11 @@ CREATE TABLE libro_autor (
     FOREIGN KEY (id_libro)REFERENCES libros(id_libro) ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (id_autor) REFERENCES autores(id_autor) ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_libro_autor_autor (id_autor)
-)
+);
 
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 3. TABLAS TRANSACCIONALES Y AUDITORÍA
-------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE prestamos (
     id_prestamo INT AUTO_INCREMENT PRIMARY KEY,
@@ -96,7 +96,7 @@ CREATE TABLE prestamos (
     INDEX idx_prestamo_socio (id_socio),
     INDEX idx_prestamo_fecha (fecha_prestamo),
     INDEX idx_prestamo_estado (estado)
-)
+);
 
 CREATE TABLE detalle_prestamo (
     id_detalle INT AUTO_INCREMENT PRIMARY KEY,
@@ -113,7 +113,7 @@ CREATE TABLE detalle_prestamo (
     FOREIGN KEY (id_libro) REFERENCES libros(id_libro) ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_detalle_prestamo (id_prestamo),
     INDEX idx_detalle_libro (id_libro)
-)
+);
 
 CREATE TABLE auditoria_sistema (
     id_auditoria INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
@@ -123,5 +123,5 @@ CREATE TABLE auditoria_sistema (
     usuario_bd VARCHAR(100) NOT NULL,
     fecha_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     detalles TEXT NULL,
-    --INDEX idx_auditoria_tabla_fecha (tabla_afectada, fecha_hora)
-)
+    INDEX idx_auditoria_tabla_fecha (tabla_afectada, fecha_hora)
+);

@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
-fwrite(STDERR, 'Contraseña para generar el hash: ');
-$password = fgets(STDIN);
-
-if ($password === false || trim($password) === '') {
-    fwrite(STDERR, "La contraseña no puede estar vacía.\n");
-    exit(2);
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
 }
 
-echo password_hash(rtrim($password, "\r\n"), PASSWORD_DEFAULT) . PHP_EOL;
+fwrite(STDOUT, 'Contraseña a convertir en hash: ');
+$password = rtrim((string) fgets(STDIN), "\r\n");
+
+if ($password === '') {
+    fwrite(STDERR, "La contraseña no puede estar vacía.\n");
+    exit(1);
+}
+
+fwrite(STDOUT, password_hash($password, PASSWORD_DEFAULT) . PHP_EOL);

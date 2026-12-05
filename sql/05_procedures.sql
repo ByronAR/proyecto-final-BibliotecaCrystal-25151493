@@ -1,9 +1,9 @@
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- ARCHIVO: 05_procedures.sql
 -- DESCRIPCIÓN: Procedimientos almacenados con IN/OUT, JOIN, GROUP BY, SIGNAL y CURSOR
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 
-USE biblioteca_web;
+USE biblioteca_db;
 
 DROP PROCEDURE IF EXISTS sp_registrar_prestamo;
 DROP PROCEDURE IF EXISTS sp_registrar_devolucion;
@@ -13,9 +13,9 @@ DROP PROCEDURE IF EXISTS sp_reporte_estadisticas_categorias;
 
 DELIMITER $$
 
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 1. PROCESO TRANSACCIONAL: Registrar Préstamo (Parámetros IN/OUT + SIGNAL)
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 CREATE PROCEDURE sp_registrar_prestamo(
     IN p_id_socio INT,
     IN p_id_usuario INT,
@@ -59,9 +59,9 @@ BEGIN
     VALUES (p_id_prestamo_generado, p_id_libro, p_cantidad);
 END$$
 
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 2. PROCESO TRANSACCIONAL: Registrar Devolución y Multa (IN/OUT + SIGNAL)
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 CREATE PROCEDURE sp_registrar_devolucion(
     IN p_id_detalle INT,
     IN p_tarifa_diaria DECIMAL(10,2),
@@ -118,9 +118,9 @@ BEGIN
     END IF;
 END$$
 
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 3. AUTOMATIZACIÓN CON CURSOR: Corte masivo de multas vencidas
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 CREATE PROCEDURE sp_actualizar_multas_vencidas(
     IN p_tarifa_diaria DECIMAL(10,2),
     OUT p_registros_actualizados INT
@@ -169,9 +169,9 @@ BEGIN
     CLOSE cur_vencidos;
 END$$
 
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 4. REPORTE CON JOIN: Préstamos por rango de fechas
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 CREATE PROCEDURE sp_reporte_prestamos_fechas(
     IN p_fecha_inicio DATE,
     IN p_fecha_fin DATE
@@ -200,9 +200,9 @@ BEGIN
     ORDER BY p.fecha_prestamo DESC;
 END$$
 
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 -- 5. REPORTE CON JOIN Y GROUP BY: Inventario y demanda por categoría
------------------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 CREATE PROCEDURE sp_reporte_estadisticas_categorias(
     IN p_stock_minimo INT
 )
