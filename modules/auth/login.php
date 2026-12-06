@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </button>
                         </div>
                     </div>
-
+<!--
                     <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
                         <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">Acceso rápido · demostración</p>
                         <div class="grid grid-cols-3 gap-2">
@@ -185,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </button>
                         </div>
                     </div>
-
+-->
                     <button type="submit"
                         class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 active:translate-y-px">
                         <i data-lucide="log-in" class="h-4 w-4"></i>
