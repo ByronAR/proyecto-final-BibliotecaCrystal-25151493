@@ -21,5 +21,4 @@ if (ini_get('session.use_cookies')) {
 }
 
 session_destroy();
-header('Location: /modules/auth/login.php');
-exit;
+redirect('/modules/auth/login.php');

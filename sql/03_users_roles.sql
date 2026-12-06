@@ -37,6 +37,9 @@ GRANT SELECT (id_usuario, usuario, contrasena, rol, activo) ON biblioteca_db.usu
 CREATE USER 'trigger_runner'@'localhost' IDENTIFIED BY 'TriggerRun2026*';
 GRANT SELECT, UPDATE (stock_disponible) ON biblioteca_db.libros TO 'trigger_runner'@'localhost';
 GRANT INSERT ON biblioteca_db.auditoria_sistema TO 'trigger_runner'@'localhost';
+GRANT TRIGGER ON biblioteca_db.detalle_prestamo TO 'trigger_runner'@'localhost';
+GRANT TRIGGER ON biblioteca_db.libros TO 'trigger_runner'@'localhost';
+GRANT SELECT (id_libro, cantidad, fecha_devuelto) ON biblioteca_db.detalle_prestamo TO 'trigger_runner'@'localhost';
 
 -- 4. Usuarios de conexión asociados a cada rol (para conectarSegunRol() en PHP)
 CREATE USER 'usr_admin'@'localhost' IDENTIFIED BY 'AdminWeb2026*';
@@ -50,5 +53,19 @@ SET DEFAULT ROLE 'rol_operador' TO 'usr_operador'@'localhost';
 CREATE USER 'usr_auditor'@'localhost' IDENTIFIED BY 'AuditorWeb2026*';
 GRANT 'rol_auditor' TO 'usr_auditor'@'localhost';
 SET DEFAULT ROLE 'rol_auditor' TO 'usr_auditor'@'localhost';
+
+-- Usuario para Backups
+
+DROP USER IF EXISTS 'backup_user'@'localhost';
+CREATE USER 'backup_user'@'localhost' IDENTIFIED BY 'Backup_Biblio132*';
+
+-- Privilegios necesarios para mysqldump
+GRANT SELECT, LOCK TABLES, SHOW VIEW, EVENT, TRIGGER
+ON biblioteca_db.*
+TO 'backup_user'@'localhost';
+
+GRANT PROCESS
+ON *.*
+TO 'backup_user'@'localhost';
 
 FLUSH PRIVILEGES;

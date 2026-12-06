@@ -7,17 +7,17 @@ $port = getenv('DB_PORT') ?: '3306';
 $database = getenv('DB_NAME') ?: 'biblioteca_db';
 
 $profiles = [
-    'login' => ['app_login', 'DB_LOGIN_PASSWORD'],
-    'admin' => ['usr_admin', 'DB_ADMIN_PASSWORD'],
-    'operador' => ['usr_operador', 'DB_OPERADOR_PASSWORD'],
-    'auditor' => ['usr_auditor', 'DB_AUDITOR_PASSWORD'],
+    'login' => ['app_login', 'DB_LOGIN_PASSWORD', 'LoginApp2026*'],
+    'admin' => ['usr_admin', 'DB_ADMIN_PASSWORD', 'AdminWeb2026*'],
+    'operador' => ['usr_operador', 'DB_OPERADOR_PASSWORD', 'OperadorWeb2026*'],
+    'auditor' => ['usr_auditor', 'DB_AUDITOR_PASSWORD', 'AuditorWeb2026*'],
 ];
 
 $users = [];
-foreach ($profiles as $profile => [$defaultUser, $passwordVariable]) {
+foreach ($profiles as $profile => [$defaultUser, $passwordVariable, $defaultPassword]) {
     $users[$profile] = [
         'user' => getenv('DB_' . strtoupper($profile) . '_USER') ?: $defaultUser,
-        'pass' => getenv($passwordVariable) ?: '',
+        'pass' => getenv($passwordVariable) ?: $defaultPassword,
     ];
 }
 
